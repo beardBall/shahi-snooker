@@ -1,0 +1,114 @@
+/* The royal look of the hall the game is played in: crimson lacquer, the Ajrak band, ivory marble, gold; Cinzel capitals
+   (see Client/RoyalArt.cs for the game's own drawing). */
+@font-face { font-family: Cinzel; font-weight: 700; font-display: swap; src: url(fonts/cinzel-700.woff2) format("woff2"); }
+@font-face { font-family: "Noto Naskh Arabic"; font-weight: 700; font-display: swap; src: url(fonts/noto-naskh-arabic-700.woff2) format("woff2"); }
+
+:root { --lacquer: #841a20; --lacquer2: #a0282a; --lacquerdeep: #60101a; --ajrak: #1a1012; --gold: #d6ac54; --gold2: #f8de96;
+  --golddark: #845e26; --emerald: #165c46; --emerald2: #227c5e; --ivory: #f6ecd6; --muted: #e2c8a0; --marble: #f2e8d2; --marble2: #fcf7ea;
+  --ink: #482214; --inkmuted: #92704f; --deep: #2a0c10; }
+
+html, body { margin: 0; height: 100%; background: var(--deep); color: var(--ivory); overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+canvas { display: block; width: 100vw; height: 100vh; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+#loading { position: fixed; inset: 0; display: grid; place-items: center; font: 700 1.2rem Cinzel, Georgia, serif; color: var(--gold); background: var(--lacquer); }
+#loading.hidden, #menu.hidden { display: none; }
+
+/* The menus float over the hall (the canvas draws it behind them): crimson lacquer cards like the table's rails, the
+   rails' Ajrak band round them in gold, ivory-marble buttons and boxes like the hall's floor. */
+#menu { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at center, #0000 55%, #2a0c1055);
+  overflow-y: auto; padding: 1rem; }
+.card { position: relative; box-sizing: border-box; background: linear-gradient(#a0282af8, #841a20f8 45%, #60101af8); padding: 1.6rem 2rem 1.8rem; width: min(560px, 96vw);
+  border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22%231a1012%22/%3E%3Ccircle%20cx%3D%2220.60%22%20cy%3D%226.00%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2219.30%22%20cy%3D%228.25%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2216.70%22%20cy%3D%228.25%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2215.40%22%20cy%3D%226.00%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2216.70%22%20cy%3D%223.75%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2219.30%22%20cy%3D%223.75%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%226%22%20r%3D%221.2%22%20fill%3D%22%23c82434%22/%3E%3Ccircle%20cx%3D%2220.60%22%20cy%3D%2230.00%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2219.30%22%20cy%3D%2232.25%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2216.70%22%20cy%3D%2232.25%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2215.40%22%20cy%3D%2230.00%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2216.70%22%20cy%3D%2227.75%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2219.30%22%20cy%3D%2227.75%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2230%22%20r%3D%221.2%22%20fill%3D%22%23c82434%22/%3E%3Ccircle%20cx%3D%228.60%22%20cy%3D%2218.00%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%227.30%22%20cy%3D%2220.25%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%224.70%22%20cy%3D%2220.25%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%223.40%22%20cy%3D%2218.00%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%224.70%22%20cy%3D%2215.75%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%227.30%22%20cy%3D%2215.75%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2218%22%20r%3D%221.2%22%20fill%3D%22%23c82434%22/%3E%3Ccircle%20cx%3D%2232.60%22%20cy%3D%2218.00%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2231.30%22%20cy%3D%2220.25%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2228.70%22%20cy%3D%2220.25%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2227.40%22%20cy%3D%2218.00%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2228.70%22%20cy%3D%2215.75%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2231.30%22%20cy%3D%2215.75%22%20r%3D%221.6%22%20fill%3D%22%23f6ecd6%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2218%22%20r%3D%221.2%22%20fill%3D%22%23c82434%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%226%22%20r%3D%223%22%20fill%3D%22%23d6ac54%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%226%22%20r%3D%223%22%20fill%3D%22%23d6ac54%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23d6ac54%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23d6ac54%22/%3E%3C/svg%3E") 12 round;
+  box-shadow: 0 20px 60px #000a, 0 0 0 2px var(--gold), inset 0 0 0 1.5px var(--gold), inset 0 0 0 6px #0000, inset 0 0 0 7px #d6ac5480; }
+.crest { text-align: center; margin-top: -.2rem; }
+h1 { margin: .1rem 0 0; font: 700 clamp(1.7rem, 5vw, 2.6rem) Cinzel, Georgia, serif; letter-spacing: .06em; text-align: center;
+  color: var(--gold); text-shadow: 0 2px 0 #2a0a0a, 0 0 18px #f8de9640; }
+.sindhi { margin: .4rem auto 0; width: fit-content; padding: .05rem 2.2rem .2rem; font: 700 1.5rem "Noto Naskh Arabic", serif; color: var(--gold2);
+  background: var(--lacquerdeep); border-top: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%); }
+.sub { margin: .6rem 0 1.1rem; color: var(--muted); text-align: center; font-size: .95rem; }
+label { display: block; color: var(--muted); font: 700 .78rem Cinzel, Georgia, serif; letter-spacing: .08em; text-transform: uppercase; }
+input, select { width: 100%; box-sizing: border-box; margin-top: .3rem; padding: .65rem .8rem; border-radius: 4px;
+  border: 1.4px solid var(--golddark); background: var(--marble); color: var(--ink); font: inherit; font-size: 1.05rem; }
+input::placeholder { color: var(--inkmuted); }
+input:focus, select:focus { outline: none; background: var(--marble2); border-color: var(--gold); box-shadow: 0 0 0 1.5px var(--gold); }
+.row { display: flex; gap: .6rem; margin-top: .8rem; }
+.row > * { flex: 1; }
+#code { text-transform: uppercase; text-align: center; letter-spacing: .2em; margin-top: 0; }
+#level { margin-top: 0; }
+button { padding: .78rem .6rem; border: 1.6px solid var(--gold); background: var(--marble); color: var(--ink);
+  font: 700 .95rem Cinzel, Georgia, serif; letter-spacing: .04em; cursor: pointer; box-shadow: 2px 3px 0 #0006;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); }
+button:hover { background: var(--marble2); }
+button.primary { background: linear-gradient(#f8de96 0 40%, #d6ac54 40%); border-color: var(--gold2); color: #28160a; }
+button.primary:hover { background: var(--gold2); }
+button.gold { background: var(--emerald); border-color: var(--gold); color: var(--ivory); }
+button.gold:hover { background: var(--emerald2); }
+button:disabled { opacity: .5; cursor: wait; }
+.message { min-height: 1.3em; color: #ffd0a0; text-align: center; margin: .9rem 0 .4rem; }
+.message.busy { color: var(--muted); }
+details { margin-top: .6rem; color: var(--muted); }
+summary { cursor: pointer; color: var(--gold); font: 700 .85rem Cinzel, Georgia, serif; letter-spacing: .05em; }
+details p { font-size: .92rem; line-height: 1.45; }
+.foot { text-align: center; font-size: .85rem; margin: 1rem 0 0; }
+.foot a { color: var(--muted); }
+label.check { display: flex; align-items: center; gap: .5rem; margin-top: .9rem; text-transform: none; letter-spacing: 0;
+  font: 400 .95rem system-ui, sans-serif; color: var(--muted); cursor: pointer; }
+label.check input { width: auto; margin: 0; accent-color: var(--gold); }
+
+/* Challenges: the level picker */
+#levels { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at center, #0000 55%, #2a0c1055); overflow-y: auto; padding: 1rem; }
+#levels.hidden { display: none; }
+.card.wide { width: min(960px, 96vw); }
+#levels h2 { margin: 0 0 .2rem; font: 700 1.8rem Cinzel, Georgia, serif; color: var(--gold); letter-spacing: .05em; text-align: center; }
+#level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .6rem; margin-top: 1rem; }
+button.level { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; text-align: left; min-height: 104px; cursor: pointer; }
+button.level.done { background: var(--emerald); border-color: var(--gold); color: var(--ivory); }
+button.level.done .lv-goal { color: var(--muted); }
+button.level.locked { opacity: .45; cursor: default; }
+.lv-head { font-weight: 700; font-size: 1.02rem; }
+.lv-goal { font: 400 .82rem system-ui, sans-serif; color: var(--inkmuted); line-height: 1.3; letter-spacing: 0; }
+.lv-stars { margin-top: auto; align-self: flex-end; color: #b8862c; letter-spacing: .15em; font-size: 1.1rem; }
+
+/* Phones and small tablets: the menu fits the screen without scrolling. On a short, wide screen (a phone on its
+   side) the card is two columns, the title and name on the left and the ways to play on the right, as in the apps. */
+.side, .actions { min-width: 0; }
+@media (max-height: 640px) and (min-aspect-ratio: 5/4) {
+  #menu, #levels { padding: .4rem; place-items: center; }
+  .card { width: min(880px, 98vw); padding: .7rem 1rem .8rem; display: grid; grid-template-columns: 1fr 1.15fr; column-gap: 1.2rem; align-items: start;
+    border-width: 9px; }
+  .card > .message, .card > details, .card > .foot { grid-column: 1 / -1; }
+  .card > details { display: inline-block; margin-top: .2rem; }
+  .crest svg { width: 64px; height: 38px; }
+  h1 { font-size: clamp(1.3rem, 4.2vw, 2rem); }
+  .sindhi { font-size: 1.15rem; padding: 0 1.6rem .1rem; }
+  .sub { margin: .35rem 0 .5rem; font-size: .82rem; }
+  input, select { padding: .45rem .6rem; font-size: .95rem; }
+  .row { margin-top: .45rem; gap: .45rem; }
+  .actions > .row:first-child { margin-top: 0; }
+  button { padding: .5rem .4rem; font-size: .82rem; }
+  label.check { margin-top: .5rem; font-size: .82rem; }
+  .message { margin: .3rem 0 0; min-height: 1em; font-size: .85rem; }
+  .foot { margin: .3rem 0 0; font-size: .78rem; }
+  details { font-size: .85rem; }
+  .card.wide { display: block; }
+  #level-grid { grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-top: .5rem; }
+  button.level { min-height: 70px; padding: .4rem .5rem; }
+  .lv-goal { display: none; }
+}
+@media (max-height: 430px) and (min-aspect-ratio: 5/4) {
+  .crest { display: none; }
+  .sub { display: none; }
+  h1 { font-size: 1.35rem; }
+  button { padding: .42rem .35rem; font-size: .76rem; }
+  input, select { padding: .38rem .55rem; font-size: .9rem; }
+  .card > details { display: none; }
+}
+/* A phone held upright: one column, tighter. */
+@media (max-width: 520px) {
+  .card { padding: 1rem 1rem 1.2rem; border-width: 9px; }
+  .row { flex-wrap: wrap; }
+  .row > * { flex: 1 1 40%; }
+  #code { flex-basis: 30%; }
+}

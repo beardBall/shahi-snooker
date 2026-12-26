@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shahi Snooker · play in your browser</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <canvas id="table"></canvas>
+
+  <div id="menu" class="hidden">
+    <form id="menu-form" class="card" autocomplete="off">
+      <div class="side">
+      <div class="crest" aria-hidden="true">
+        <svg viewBox="0 0 120 70" width="96" height="56">
+          <path d="M6 66 Q8 30 60 4 Q112 30 114 66 Z" fill="#841a20" stroke="#d6ac54" stroke-width="2.5"/>
+          <path d="M34 50 L34 30 L44 40 L52 22 L60 36 L68 22 L76 40 L86 30 L86 50 Z" fill="#d6ac54"/>
+          <rect x="32" y="48" width="56" height="7" fill="#f8de96"/>
+          <circle cx="60" cy="51.5" r="2.6" fill="#c82434"/><circle cx="46" cy="51.5" r="2" fill="#305cbe"/><circle cx="74" cy="51.5" r="2" fill="#165c46"/>
+          <circle cx="34" cy="29" r="2" fill="#f6ecd6"/><circle cx="52" cy="21" r="2" fill="#f6ecd6"/><circle cx="68" cy="21" r="2" fill="#f6ecd6"/><circle cx="86" cy="29" r="2" fill="#f6ecd6"/>
+        </svg>
+      </div>
+      <h1 id="title">SHAHI SNOOKER</h1>
+      <p class="sindhi" lang="sd" dir="rtl">شاهي سنوڪر</p>
+      <p class="sub">Snooker online: play whoever's waiting, a friend, or the computer.</p>
+
+      <label>Your name <input id="name" maxlength="14" required></label>
+      </div>
+
+      <div class="actions">
+      <div class="row">
+        <button type="submit" data-kind="quick" class="primary">Play online</button>
+        <button type="button" data-kind="watch">Watch a game</button>
+      </div>
+
+      <div class="row">
+        <button type="button" data-kind="bot" class="gold">Play the computer</button>
+        <select id="level" aria-label="Computer level">
+          <option value="0">Beginner</option>
+          <option value="1" selected>Club player</option>
+          <option value="2">Pro</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <button type="button" data-kind="private">New private table</button>
+        <input id="code" maxlength="4" placeholder="CODE" aria-label="Table code">
+        <button type="button" data-kind="join">Join</button>
+      </div>
+
+      <div class="row">
+        <button type="button" data-kind="practice">Practice</button>
+        <button type="button" id="open-levels" class="gold">Challenges</button>
+      </div>
+
+      <label class="check"><input type="checkbox" id="autofull" checked> Full screen when the game starts</label>
+      </div>
+
+      <p id="message" class="message" role="status"></p>
+
+      <details>
+        <summary>How to play</summary>
+        <p><b>Mouse:</b> the cue follows the mouse. Click, hold and move down for power; let go to play.
+          Double-click and drag to set the spin. Shift for fine aim. Wheel or ↑ ↓ then Space also plays.</p>
+        <p><b>Touch:</b> one finger aims. Put two fingers down and drag them down for power; lift one to play.
+          Touch the spin ball for spin.</p>
+        <p><b>View:</b> 3D VIEW (or V) switches to a 3D view behind the cue ball (move the mouse sideways, or drag a
+          finger, to turn the aim); press again for the side view, the end view, then the top view. Q and E turn the
+          3D view. Aim moves finely when you move slowly. Behind the cue ball, a click captures the mouse (Esc frees
+          it). FULL SCREEN fills the screen (Esc comes back).</p>
+      </details>
+      <details>
+        <summary>Server</summary>
+        <input id="server" aria-label="Server address">
+      </details>
+      <p class="foot"><a href="#" id="fullscreen">Full screen</a> · <a href="https://rochiboro.com/games/snooker/">About the game</a> · <a href="https://rochiboro.com/privacy.html">Privacy</a></p>
+    </form>
+  </div>
+
+  <div id="levels" class="hidden">
+    <div class="card wide">
+      <h2>Challenges</h2>
+      <p class="sub" id="levels-sub">Pass a level to open the next. Fewer shots win more stars.</p>
+      <div id="level-grid"></div>
+      <div class="row"><button type="button" id="levels-back">Back</button></div>
+    </div>
+  </div>
+
+  <div id="loading">Loading the game…</div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
